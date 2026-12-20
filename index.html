@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إبداع اصطناعي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+--bg:#080710;
+--panel:#121020;
+--panel2:#19152b;
+--purple:#8b5cf6;
+--pink:#c084fc;
+--text:#f7f3ff;
+--muted:#b8b0ca;
+--line:#302747;
+--green:#25d366;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:radial-gradient(circle at 80% 0%,#241342 0,transparent 34%),var(--bg);
+color:var(--text);
+font-family:'Cairo',Tahoma,sans-serif;
+overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:#090713ef;
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--line);
+}
+
+.nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+padding:13px 0;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:900;
+font-size:20px;
+}
+
+.logo{
+display:grid;
+place-items:center;
+width:42px;
+height:42px;
+border-radius:14px;
+background:linear-gradient(135deg,var(--purple),#4c1d95);
+box-shadow:0 0 24px #8b5cf655;
+font-size:20px;
+}
+
+.links{
+display:flex;
+gap:18px;
+align-items:center;
+flex-wrap:wrap;
+color:var(--muted);
+font-size:14px;
+}
+
+.links a:hover,.links a.active{color:#c4b5fd}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+border:0;
+border-radius:12px;
+padding:11px 18px;
+background:linear-gradient(135deg,var(--purple),#6d28d9);
+color:white;
+font-weight:800;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.outline{background:transparent;border:1px solid var(--line)}
+.btn.whatsapp{background:var(--green);color:#07130b}
+.btn.danger{background:#a32945}
+
+.page{
+display:none;
+min-height:75vh;
+padding:55px 0;
+}
+
+.page.active{display:block}
+
+.hero{
+padding:90px 0 75px;
+text-align:center;
+}
+
+.eyebrow{color:var(--pink);font-weight:800}
+
+.hero h1{
+font-size:clamp(32px,6vw,58px);
+line-height:1.35;
+margin:12px 0;
+}
+
+.gradient{
+background:linear-gradient(90deg,#c4b5fd,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+max-width:680px;
+margin:0 auto 25px;
+color:var(--muted);
+line-height:2;
+}
+
+.section-head{text-align:center;margin-bottom:30px}
+.section-head h2{font-size:30px;margin:0 0 8px}
+.section-head p{color:var(--muted);margin:0}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:18px;
+}
+
+.card{
+background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--line);
+border-radius:18px;
+padding:20px;
+}
+
+.card h3{margin:0 0 8px}
+.card p{color:var(--muted);line-height:1.9;margin:0}
+
+.filters{
+display:flex;
+gap:9px;
+justify-content:center;
+flex-wrap:wrap;
+margin:20px 0 28px;
+}
+
+.filter{
+padding:8px 15px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--muted);
+border-radius:30px;
+cursor:pointer;
+}
+
+.filter.active{
+background:var(--purple);
+color:white;
+border-color:var(--purple);
+}
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:18px;
+}
+
+.video-card{
+overflow:hidden;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:17px;
+}
+
+.video-card video{
+width:100%;
+aspect-ratio:9/16;
+object-fit:contain;
+background:#030208;
+display:block;
+}
+
+.video-info{padding:13px}
+.video-info h3{font-size:15px;margin:0 0 5px;overflow-wrap:anywhere}
+.video-info small{color:var(--muted)}
+
+.price{
+font-size:27px;
+color:#d8b4fe;
+font-weight:900;
+margin:10px 0;
+}
+
+.form{
+max-width:760px;
+margin:auto;
+background:var(--panel);
+border:1px solid var(--line);
+padding:24px;
+border-radius:20px;
+}
+
+.fields{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.field{
+display:flex;
+flex-direction:column;
+gap:6px;
+margin-bottom:14px;
+}
+
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:14px}
+
+.field input,.field textarea,.field select{
+width:100%;
+background:#090713;
+border:1px solid var(--line);
+color:white;
+border-radius:10px;
+padding:12px;
+outline:none;
+}
+
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple)}
+
+.note{color:var(--muted);font-size:13px;line-height:1.8}
+
+.contact{
+text-align:center;
+background:linear-gradient(120deg,#20113b,#100d1d);
+border-block:1px solid var(--line);
+padding:45px 20px;
+border-radius:20px;
+}
+
+.login-box{
+width:min(430px,100%);
+margin:35px auto;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:20px;
+padding:28px;
+box-shadow:0 20px 70px #0008;
+}
+
+.login-box h2{text-align:center;margin-top:0}
+.login-box .field{margin:18px 0}
+
+.auth-tabs{
+display:flex;
+gap:10px;
+margin:20px 0;
+}
+
+.auth-tabs button{
+flex:1;
+padding:10px;
+border-radius:10px;
+border:1px solid var(--line);
+background:#090713;
+color:var(--muted);
+cursor:pointer;
+font-weight:800;
+}
+
+.auth-tabs button.active{
+background:var(--purple);
+color:white;
+border-color:var(--purple);
+}
+
+.auth-form{display:none}
+.auth-form.active{display:block}
+
+.password-wrap{position:relative}
+.password-wrap input{padding-left:65px}
+
+.show-password{
+position:absolute;
+left:10px;
+top:50%;
+transform:translateY(-50%);
+background:none;
+border:0;
+color:var(--pink);
+cursor:pointer;
+font-size:12px;
+}
+
+.auth-message{
+text-align:center;
+font-size:13px;
+line-height:1.8;
+margin:12px 0;
+}
+
+.admin-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.admin-video{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:12px;
+border-bottom:1px solid var(--line);
+overflow-wrap:anywhere;
+}
+
+footer{
+padding:25px 0;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+}
+
+/* الصفحة الرئيسية */
+
+.home-page{
+padding-top:0;
+overflow:hidden;
+}
+
+.home-hero{
+position:relative;
+min-height:590px;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+gap:35px;
+padding:65px 0 55px;
+}
+
+.home-hero::before{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#8b5cf622;
+filter:blur(90px);
+border-radius:50%;
+top:20px;
+right:-150px;
+pointer-events:none;
+}
+
+.home-hero::after{
+content:"";
+position:absolute;
+width:350px;
+height:350px;
+background:#c084fc18;
+filter:blur(90px);
+border-radius:50%;
+bottom:0;
+left:-100px;
+pointer-events:none;
+}
+
+.home-content{position:relative;z-index:2}
+
+.home-label{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:8px 15px;
+border:1px solid #8b5cf655;
+background:#8b5cf61a;
+border-radius:40px;
+color:#d8b4fe;
+font-size:13px;
+font-weight:800;
+}
+
+.home-label span{
+width:8px;
+height:8px;
+background:#a78bfa;
+border-radius:50%;
+box-shadow:0 0 12px #a78bfa;
+}
+
+.home-title{
+font-size:clamp(36px,5vw,60px);
+line-height:1.35;
+font-weight:900;
+margin:22px 0 15px;
+}
+
+.home-description{
+color:var(--muted);
+line-height:2.1;
+font-size:16px;
+max-width:560px;
+margin-bottom:25px;
+}
+
+.home-actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.home-actions .btn{padding:13px 22px}
+
+.home-visual{
+position:relative;
+z-index:2;
+min-height:420px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.visual-main{
+width:290px;
+height:390px;
+border-radius:25px;
+overflow:hidden;
+border:1px solid #c084fc66;
+box-shadow:0 25px 80px #0009,0 0 40px #8b5cf633;
+transform:rotate(-3deg);
+animation:visualFloat 5s ease-in-out infinite;
+position:relative;
+}
+
+.visual-main img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.visual-main::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,#080710dd,transparent 55%);
+}
+
+.visual-caption{
+position:absolute;
+bottom:20px;
+right:18px;
+z-index:2;
+font-weight:900;
+font-size:20px;
+}
+
+.floating-card{
+position:absolute;
+z-index:3;
+background:#17122aeF;
+border:1px solid #8b5cf677;
+border-radius:16px;
+padding:13px 17px;
+box-shadow:0 12px 35px #0008;
+animation:floatCard 4s ease-in-out infinite;
+}
+
+.floating-card.one{top:45px;right:0}
+.floating-card.two{bottom:45px;left:0;animation-delay:1s}
+
+.floating-card strong{display:block;color:#e9d5ff;font-size:14px}
+.floating-card small{color:var(--muted);font-size:11px}
+
+@keyframes visualFloat{
+0%,100%{transform:translateY(0) rotate(-3deg)}
+50%{transform:translateY(-13px) rotate(-1deg)}
+}
+
+@keyframes floatCard{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+.home-stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin:10px 0 65px;
+}
+
+.stat-box{
+text-align:center;
+padding:20px 10px;
+border:1px solid var(--line);
+background:linear-gradient(145deg,#19152b,#100d1d);
+border-radius:17px;
+}
+
+.stat-box strong{
+display:block;
+font-size:25px;
+color:#d8b4fe;
+font-weight:900;
+}
+
+.stat-box span{color:var(--muted);font-size:13px}
+
+.home-section{padding:35px 0 65px}
+
+.home-service{
+position:relative;
+overflow:hidden;
+transition:.3s;
+}
+
+.home-service:hover{
+transform:translateY(-7px);
+border-color:#8b5cf6;
+box-shadow:0 15px 35px #0005;
+}
+
+.service-icon{
+width:52px;
+height:52px;
+display:grid;
+place-items:center;
+border-radius:15px;
+font-size:25px;
+margin-bottom:15px;
+background:linear-gradient(135deg,#8b5cf644,#c084fc22);
+border:1px solid #8b5cf655;
+}
+
+.home-gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.gallery-item{
+height:250px;
+overflow:hidden;
+position:relative;
+border-radius:17px;
+border:1px solid var(--line);
+background:var(--panel);
+}
+
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .6s;
+}
+
+.gallery-item:hover img{transform:scale(1.09)}
+
+.gallery-item::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,#080710dd,transparent 65%);
+}
+
+.gallery-item span{
+position:absolute;
+z-index:2;
+bottom:15px;
+right:15px;
+font-weight:800;
+}
+
+.home-cta{
+text-align:center;
+padding:45px 20px;
+border:1px solid #8b5cf655;
+border-radius:22px;
+background:radial-gradient(circle at top,#49247777,#171128 65%);
+}
+
+.home-cta h2{font-size:clamp(24px,4vw,35px);margin:0 0 10px}
+.home-cta p{color:var(--muted);line-height:2;margin:0 0 22px}
+
+.reveal{
+opacity:0;
+transform:translateY(25px);
+transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.welcome-overlay{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:#05030bdc;
+backdrop-filter:blur(9px);
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.welcome-overlay.show{display:flex}
+
+.welcome-box{
+width:min(420px,100%);
+text-align:center;
+padding:35px 25px;
+border:1px solid #a78bfa88;
+border-radius:24px;
+background:linear-gradient(145deg,#211638,#100d1d);
+box-shadow:0 20px 80px #000b,0 0 35px #8b5cf633;
+animation:welcomeIn .5s ease;
+}
+
+@keyframes welcomeIn{
+from{opacity:0;transform:translateY(25px) scale(.95)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.welcome-icon{
+width:65px;
+height:65px;
+display:grid;
+place-items:center;
+margin:0 auto 15px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--purple),#6d28d9);
+font-size:30px;
+box-shadow:0 0 30px #8b5cf655;
+}
+
+.welcome-box h2{margin:8px 0;font-size:25px}
+.welcome-box p{color:var(--muted);line-height:1.9;margin:8px 0 20px}
+
+/* صفحة فريق العمل */
+
+.team-card{
+text-align:center;
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.team-card:hover{
+transform:translateY(-7px);
+border-color:var(--purple);
+box-shadow:0 15px 35px #0005;
+}
+
+.team-card .service-icon{
+margin:0 auto 15px;
+}
+
+.team-card h3{
+font-size:19px;
+margin:0 0 8px;
+}
+
+.team-card p{
+color:var(--muted);
+font-size:13px;
+}
+
+.team-intro{
+text-align:center;
+padding:25px;
+margin-bottom:25px;
+border:1px solid #8b5cf655;
+border-radius:18px;
+background:linear-gradient(120deg,#20113b,#100d1d);
+}
+
+@media(max-width:700px){
+.nav{align-items:flex-start;flex-direction:column}
+.links{gap:12px}
+.hero{padding:60px 0}
+.fields{grid-template-columns:1fr}
+.section-head h2{font-size:25px}
+
+.home-hero{
+grid-template-columns:1fr;
+text-align:center;
+padding:55px 0 30px;
+}
+
+.home-content{order:1}
+.home-visual{order:2;min-height:390px}
+.home-description{margin-left:auto;margin-right:auto}
+.home-actions{justify-content:center}
+.visual-main{width:245px;height:330px}
+.floating-card.one{right:0;top:30px}
+.floating-card.two{left:0;bottom:30px}
+.home-stats{margin-bottom:35px;gap:8px}
+.stat-box{padding:15px 5px}
+.stat-box strong{font-size:20px}
+.stat-box span{font-size:11px}
+.home-gallery{grid-template-columns:1fr 1fr}
+.gallery-item{height:190px}
+.home-section{padding:25px 0 45px}
+}
+
+@media(max-width:420px){
+.home-gallery{grid-template-columns:1fr}
+.gallery-item{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+
+<a class="brand" href="#" onclick="showPage('home');return false;">
+<span class="logo">▶</span>
+<span>إبداع اصطناعي</span>
+</a>
+
+<nav class="links">
+<a href="#" data-page="home" onclick="showPage('home');return false;">Home</a>
+<a href="#" data-page="portfolio" onclick="showPage('portfolio');return false;">Portfolio</a>
+<a href="#" data-page="services" onclick="showPage('services');return false;">Services</a>
+<a href="#" data-page="prices" onclick="showPage('prices');return false;">Prices</a>
+<a href="#" data-page="request" onclick="showPage('request');return false;">Request</a>
+<a href="#" data-page="contact" onclick="showPage('contact');return false;">Contact</a>
+<a href="#" data-page="team" onclick="showPage('team');return false;">Team</a>
+</nav>
+
+<button class="btn outline" id="accountButton" onclick="openAccount()">تسجيل الدخول</button>
+
+</div>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section class="page home-page" id="home">
+
+<div class="container">
+
+<div class="home-hero">
+
+<div class="home-content">
+
+<div class="home-label">
+<span></span>
+الإبداع يبدأ بفكرة
+</div>
+
+<h1 class="home-title">
+خلّي إعلانك<br>
+<span class="gradient">يتكلم عنك!</span>
+</h1>
+
+<p class="home-description">
+في إبداع اصطناعي بنحوّل أفكارك ومنتجاتك إلى فيديوهات إعلانية بالذكاء الاصطناعي، بمشاهد جذابة وشخصيات افتراضية وأفكار إبداعية تساعد نشاطك يظهر بشكل مختلف.
+</p>
+
+<div class="home-actions">
+<button class="btn" onclick="showPage('portfolio')">شاهد أعمالنا ▶</button>
+<button class="btn outline" onclick="showPage('request')">اطلب إعلانك الآن</button>
+</div>
+
+</div>
+
+<div class="home-visual">
+
+<div class="floating-card one">
+<strong>✦ أفكار إبداعية</strong>
+<small>إعلان مصمم لنشاطك</small>
+</div>
+
+<div class="visual-main">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="إبداع وصناعة الإعلانات">
+<div class="visual-caption">إبداع يصنع الفرق</div>
+</div>
+
+<div class="floating-card two">
+<strong>▶ فيديوهات AI</strong>
+<small>محتوى بصري مميز</small>
+</div>
+
+</div>
+
+</div>
+
+<div class="home-stats reveal">
+
+<div class="stat-box">
+<strong>AI</strong>
+<span>تقنيات الذكاء الاصطناعي</span>
+</div>
+
+<div class="stat-box">
+<strong>Creative</strong>
+<span>أفكار إعلانية مبتكرة</span>
+</div>
+
+<div class="stat-box">
+<strong>Video</strong>
+<span>فيديوهات تناسب نشاطك</span>
+</div>
+
+</div>
+
+<section class="home-section reveal">
+
+<div class="section-head">
+<h2>ماذا نقدم لك؟</h2>
+<p>خدمات إعلانية تساعدك تعرض نشاطك بصورة مختلفة</p>
+</div>
+
+<div class="cards">
+
+<div class="card home-service">
+<div class="service-icon">🎬</div>
+<h3>فيديوهات إعلانية بالذكاء الاصطناعي</h3>
+<p>نحوّل فكرتك إلى فيديو إعلاني جذاب يعرض منتجك أو خدمتك بطريقة مميزة.</p>
+</div>
+
+<div class="card home-service">
+<div class="service-icon">🤖</div>
+<h3>شخصيات افتراضية</h3>
+<p>استخدام شخصيات ومشاهد افتراضية لتقديم المنتجات والخدمات بأسلوب مبتكر.</p>
+</div>
+
+<div class="card home-service">
+<div class="service-icon">💡</div>
+<h3>أفكار وسيناريوهات</h3>
+<p>نساعدك في بناء فكرة الإعلان وتقسيمها إلى مشاهد متناسقة وجذابة.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="home-section reveal">
+
+<div class="section-head">
+<h2>الإعلان الجذاب يبدأ بصورة قوية</h2>
+<p>أفكار بصرية متنوعة تناسب المطاعم والمتاجر والبراندات والأنشطة التجارية</p>
+</div>
+
+<div class="home-gallery">
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="إعلانات الطعام">
+<span>إعلانات المطاعم والأطعمة</span>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="إعلانات المنتجات">
+<span>إعلانات المنتجات</span>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=85" alt="إعلانات الأنشطة التجارية">
+<span>إعلانات الأنشطة التجارية</span>
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:25px">
+<button class="btn outline" onclick="showPage('portfolio')">اكتشف معرض أعمالنا</button>
+</div>
+
+</section>
+
+<section class="home-section reveal">
+
+<div class="home-cta">
+<h2>جاهز تخلي نشاطك يظهر بشكل مختلف؟</h2>
+<p>احكيلنا عن فكرتك، وإحنا نساعدك نحولها لإعلان إبداعي بالذكاء الاصطناعي.</p>
+<button class="btn" onclick="showPage('request')">ابدأ طلب إعلانك الآن</button>
+</div>
+
+</section>
+
+</div>
+</section>
+
+<!-- PORTFOLIO PAGE -->
+<section class="page" id="portfolio">
+<div class="container">
+
+<div class="section-head">
+<h2>معرض الأعمال | Portfolio</h2>
+<p>نماذج من الفيديوهات الإعلانية التي تم تنفيذها</p>
+</div>
+
+<div class="filters">
+<button class="filter active" onclick="filterVideos('all',this)">الكل</button>
+<button class="filter" onclick="filterVideos('food',this)">أطعمة ومطاعم</button>
+<button class="filter" onclick="filterVideos('business',this)">أنشطة تجارية</button>
+<button class="filter" onclick="filterVideos('other',this)">أعمال متنوعة</button>
+</div>
+
+<div class="video-grid" id="videoGrid">
+
+<article class="video-card" data-category="food">
+<video controls preload="metadata" playsinline src="WhatsApp%20Video%202026-12-19%20at%209.41.57%20AM.mp4"></video>
+<div class="video-info">
+<h3>إعلان وجبة مشوية</h3>
+<small>WhatsApp Video 2026-12-19 at 9.41.57 AM.mp4</small>
+</div>
+</article>
+
+<article class="video-card" data-category="business">
+<video controls preload="metadata" playsinline src="WhatsApp%20Video%202026-12-19%20at%209.47.37%20AM.mp4"></video>
+<div class="video-info">
+<h3>إعلان صيدلية</h3>
+<small>WhatsApp Video 2026-12-19 at 9.47.37 AM.mp4</small>
+</div>
+</article>
+
+<article class="video-card" data-category="business">
+<video controls preload="metadata" playsinline src="WhatsApp%20Video%202026-12-19%20at%209.52.45%20AM%20(1).mp4"></video>
+<div class="video-info">
+<h3>إعلان تجاري</h3>
+<small>WhatsApp Video 2026-12-19 at 9.52.45 AM (1).mp4</small>
+</div>
+</article>
+
+</div>
+
+<p class="note">
+يجب وضع ملفات الفيديو بجانب ملف index.html داخل نفس المجلد،
+مع الحفاظ على أسمائها كما هي.
+</p>
+
+</div>
+</section>
+
+<!-- SERVICES PAGE -->
+<section class="page" id="services">
+<div class="container">
+
+<div class="section-head">
+<h2>خدماتنا | Services</h2>
+<p>حلول إعلانية مرنة تناسب نشاطك</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>فيديوهات إعلانية بالذكاء الاصطناعي</h3>
+<p>إعلانات قصيرة وجذابة لعرض المنتجات والخدمات.</p>
+</div>
+
+<div class="card">
+<h3>إعلانات للمطاعم والمتاجر</h3>
+<p>إبراز المنتجات والعروض بطريقة تساعد على جذب العملاء.</p>
+</div>
+
+<div class="card">
+<h3>أفكار وسيناريوهات</h3>
+<p>صياغة الفكرة وتحويلها إلى مشاهد إعلانية متناسقة.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PRICES PAGE -->
+<section class="page" id="prices">
+<div class="container">
+
+<div class="section-head">
+<h2>الأسعار | Prices</h2>
+<p>أسعار مبدئية للفيديو الإعلاني</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>إعلان 30 ثانية</h3>
+<div class="price">300 جنيه</div>
+<p>فيديو إعلاني قصير.</p>
+</div>
+
+<div class="card">
+<h3>إعلان 60 ثانية</h3>
+<div class="price">500 جنيه</div>
+<p>فيديو إعلاني بتفاصيل ومشاهد أكثر.</p>
+</div>
+
+<div class="card">
+<h3>طلبات خاصة</h3>
+<div class="price">حسب التفاصيل</div>
+<p>للمدد أو الأفكار المختلفة يتم تحديد السعر بعد مراجعة الطلب.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- REQUEST PAGE -->
+<section class="page" id="request">
+<div class="container">
+
+<div class="section-head">
+<h2>اطلب إعلانك | Request</h2>
+<p>اكتب تفاصيل نشاطك وسنجهز رسالة طلب على واتساب</p>
+</div>
+
+<form class="form" id="requestForm">
+
+<div class="fields">
+
+<div class="field">
+<label>الاسم</label>
+<input id="clientName" required placeholder="اسمك">
+</div>
+
+<div class="field">
+<label>رقم واتساب</label>
+<input id="clientPhone" required placeholder="01xxxxxxxxx">
+</div>
+
+<div class="field">
+<label>اسم النشاط</label>
+<input id="businessName" required placeholder="اسم النشاط التجاري">
+</div>
+
+<div class="field">
+<label>نوع النشاط</label>
+<select id="businessType">
+<option>مطعم أو كافيه</option>
+<option>متجر أو محل</option>
+<option>منتجات غذائية</option>
+<option>خدمات</option>
+<option>أخرى</option>
+</select>
+</div>
+
+<div class="field">
+<label>مدة الإعلان</label>
+<select id="duration">
+<option>15 ثانية</option>
+<option selected>30 ثانية</option>
+<option>60 ثانية</option>
+<option>مدة أخرى</option>
+</select>
+</div>
+
+<div class="field">
+<label>نوع الإعلان</label>
+<select id="adType">
+<option>إعلان منتج</option>
+<option>إعلان نشاط تجاري</option>
+<option>إعلان عرض أو خصم</option>
+<option>فيديو تعريفي</option>
+</select>
+</div>
+
+<div class="field full">
+<label>فكرة الإعلان والتفاصيل</label>
+<textarea id="idea" placeholder="اكتب فكرتك أو تفاصيل المنتج والخدمة"></textarea>
+</div>
+
+</div>
+
+<button class="btn whatsapp" type="submit">
+إرسال الطلب على واتساب
+</button>
+
+<p class="note">
+لو عندك صورة للمنتج، أرسلها بعد فتح محادثة واتساب.
+</p>
+
+</form>
+</div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section class="page" id="contact">
+<div class="container">
+
+<div class="contact">
+
+<div class="section-head">
+<h2>تواصل معنا | Contact</h2>
+<p>لرؤية نماذج من أعمالنا وتفاصيل أكثر تواصل معنا</p>
+</div>
+
+<a class="btn whatsapp"
+href="https://wa.me/201009261703"
+target="_blank">
+واتساب: 01009261703
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- TEAM PAGE -->
+<section class="page" id="team">
+<div class="container">
+
+<div class="section-head">
+<h2>فريق العمل | Our Team</h2>
+<p>الأشخاص وراء إبداع اصطناعي</p>
+</div>
+
+<div class="team-intro">
+<h2>معًا نصنع الإبداع</h2>
+<p class="note">فريق إبداع اصطناعي — أفكار مختلفة ورؤية واحدة.</p>
+</div>
+
+<div class="cards">
+
+<div class="card team-card">
+<div class="service-icon">👑</div>
+<h3>عمار ربيع</h3>
+<p>فريق إبداع اصطناعي</p>
+</div>
+
+<div class="card team-card">
+<div class="service-icon">✦</div>
+<h3>محمود عبد التواب</h3>
+<p>فريق إبداع اصطناعي</p>
+</div>
+
+<div class="card team-card">
+<div class="service-icon">✦</div>
+<h3>منار محمد</h3>
+<p>فريق إبداع اصطناعي</p>
+</div>
+
+<div class="card team-card">
+<div class="service-icon">✦</div>
+<h3>نورا محمود</h3>
+<p>فريق إبداع اصطناعي</p>
+</div>
+
+<div class="card team-card">
+<div class="service-icon">✦</div>
+<h3>شهد وائل</h3>
+<p>فريق إبداع اصطناعي</p>
+</div>
+
+<div class="card team-card">
+<div class="service-icon">✦</div>
+<h3>فاطمة</h3>
+<p>فريق إبداع اصطناعي</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CUSTOMER LOGIN AND REGISTER PAGE -->
+<section class="page" id="login">
+<div class="container">
+
+<div class="login-box">
+
+<h2>أهلاً بيك في إبداع اصطناعي ❤️</h2>
+
+<p class="note" style="text-align:center">
+أنشئ حسابًا جديدًا أو سجّل الدخول لمتابعة استخدام الموقع.
+</p>
+
+<div class="auth-tabs">
+<button type="button" id="loginTab" class="active" onclick="switchAuth('customerLogin')">تسجيل الدخول</button>
+<button type="button" id="registerTab" onclick="switchAuth('customerRegister')">إنشاء حساب</button>
+</div>
+
+<form id="customerLoginForm" class="auth-form active">
+
+<div class="field">
+<label>البريد الإلكتروني</label>
+<input type="email" id="customerLoginEmail" required placeholder="example@email.com" autocomplete="email">
+</div>
+
+<div class="field">
+<label>كلمة المرور</label>
+<div class="password-wrap">
+<input type="password" id="customerLoginPassword" required placeholder="أدخل كلمة المرور" autocomplete="current-password">
+<button type="button" class="show-password" onclick="togglePassword('customerLoginPassword',this)">إظهار</button>
+</div>
+</div>
+
+<button class="btn" style="width:100%" type="submit">
+دخول إلى حسابي
+</button>
+
+<p id="customerLoginMessage" class="auth-message"></p>
+
+<p class="note" style="text-align:center">
+ليس لديك حساب؟
+<a href="#" style="color:var(--pink)" onclick="switchAuth('customerRegister');return false;">أنشئ حسابًا جديدًا</a>
+</p>
+
+</form>
+
+<form id="customerRegisterForm" class="auth-form">
+
+<div class="field">
+<label>الاسم الكامل</label>
+<input type="text" id="registerName" required minlength="3" placeholder="اكتب اسمك الكامل" autocomplete="name">
+</div>
+
+<div class="field">
+<label>البريد الإلكتروني</label>
+<input type="email" id="registerEmail" required placeholder="example@email.com" autocomplete="email">
+</div>
+
+<div class="field">
+<label>رقم الهاتف</label>
+<input
+type="tel"
+id="registerPhone"
+required
+minlength="11"
+maxlength="11"
+pattern="010[0-9]{8}"
+inputmode="numeric"
+placeholder="01012345678"
+autocomplete="tel"
+oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11)">
+<small class="note">اكتب رقم هاتف مصري مكوّن من 11 رقمًا ويبدأ بـ 010.</small>
+</div>
+
+<div class="field">
+<label>كلمة المرور</label>
+<div class="password-wrap">
+<input type="password" id="registerPassword" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل" autocomplete="new-password">
+<button type="button" class="show-password" onclick="togglePassword('registerPassword',this)">إظهار</button>
+</div>
+</div>
+
+<div class="field">
+<label>تأكيد كلمة المرور</label>
+<div class="password-wrap">
+<input type="password" id="confirmPassword" required minlength="6" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password">
+<button type="button" class="show-password" onclick="togglePassword('confirmPassword',this)">إظهار</button>
+</div>
+</div>
+
+<button class="btn" style="width:100%" type="submit">
+إنشاء الحساب
+</button>
+
+<p id="registerMessage" class="auth-message"></p>
+
+<p class="note" style="text-align:center">
+لديك حساب بالفعل؟
+<a href="#" style="color:var(--pink)" onclick="switchAuth('customerLogin');return false;">سجّل الدخول</a>
+</p>
+
+</form>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+
+<p class="note" style="text-align:center">
+دخول خاص بإدارة الموقع؟
+</p>
+
+<button type="button" class="btn outline" style="width:100%" onclick="showAdminLogin()">
+دخول المدير
+</button>
+
+<button type="button" class="btn outline" style="width:100%;margin-top:10px"
+onclick="showPage('home')">
+العودة للرئيسية
+</button>
+
+</div>
+</div>
+</section>
+
+<!-- ADMIN LOGIN PAGE -->
+<section class="page" id="adminLogin">
+<div class="container">
+
+<div class="login-box">
+
+<h2>دخول المدير | Admin Login</h2>
+
+<p class="note" style="text-align:center">
+هذه الصفحة مخصصة لمدير الموقع فقط.
+</p>
+
+<form id="loginForm">
+
+<div class="field">
+<label>كلمة المرور</label>
+<input type="password" id="adminPassword" required placeholder="أدخل كلمة المرور">
+</div>
+
+<button class="btn" style="width:100%" type="submit">
+تسجيل الدخول
+</button>
+
+<p id="loginError" style="color:#fb7185;text-align:center"></p>
+
+<button type="button" class="btn outline" style="width:100%;margin-top:10px"
+onclick="showPage('login')">
+العودة لحساب العميل
+</button>
+
+</form>
+</div>
+</div>
+</section>
+
+<!-- CUSTOMER ACCOUNT PAGE -->
+<section class="page" id="customerAccount">
+<div class="container">
+
+<div class="login-box" style="text-align:center">
+
+<h2>حسابي | My Account</h2>
+
+<p class="note">مرحبًا بك في إبداع اصطناعي</p>
+
+<div class="card" style="margin:20px 0">
+<h3 id="accountName"></h3>
+<p id="accountEmail"></p>
+<p id="accountPhone"></p>
+</div>
+
+<button class="btn" style="width:100%" onclick="showPage('request')">
+اطلب إعلانك الآن
+</button>
+
+<button class="btn outline" style="width:100%;margin-top:12px" onclick="customerLogout()">
+تسجيل الخروج
+</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- DASHBOARD PAGE -->
+<section class="page" id="dashboard">
+<div class="container">
+
+<div class="admin-row">
+
+<div>
+<h2>Dashboard | لوحة تحكم المدير</h2>
+<p class="note">إدارة عرض الموقع والفيديوهات</p>
+</div>
+
+<button class="btn danger" onclick="logout()">
+تسجيل الخروج
+</button>
+
+</div>
+
+<div class="card" style="margin:20px 0">
+
+<h3>إضافة فيديو للمعرض</h3>
+
+<div class="field">
+<label>عنوان الفيديو</label>
+<input id="newTitle" placeholder="عنوان يظهر للعملاء">
+</div>
+
+<div class="field">
+<label>ملف الفيديو MP4</label>
+<input type="file" id="newVideo" accept="video/mp4">
+</div>
+
+<button class="btn" onclick="addVideo()">
+إضافة الفيديو
+</button>
+
+<p class="note">
+الإضافة هنا مؤقتة داخل جلسة المتصفح فقط.
+لإضافة فيديو بشكل دائم يجب وضع الملف داخل مجلد الموقع وتعديل قائمة الفيديوهات في الكود.
+</p>
+
+</div>
+
+<div class="card">
+<h3>الفيديوهات الحالية</h3>
+<div id="adminVideoList"></div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- WELCOME MESSAGE -->
+<div class="welcome-overlay" id="welcomeOverlay">
+<div class="welcome-box">
+<div class="welcome-icon">✦</div>
+<h2>أهلاً بيك في إبداع اصطناعي ❤️</h2>
+<p id="welcomeText">نورت موقعنا!</p>
+<button class="btn" onclick="closeWelcome()">ابدأ التصفح</button>
+</div>
+</div>
+
+<footer>
+© 2026 إبداع اصطناعي — جميع الحقوق محفوظة
+</footer>
+
+<script>
+
+// كلمة مرور المدير
+const ADMIN_PASSWORD = "1234";
+
+// مفاتيح تخزين حسابات العملاء
+const CUSTOMER_STORAGE_KEY = "ebdaa_customers";
+const CUSTOMER_SESSION_KEY = "ebdaa_logged_customer";
+
+// حالة دخول المدير
+let adminLoggedIn = false;
+let welcomeTimer = null;
+
+// قراءة حسابات العملاء
+function getCustomers() {
+try {
+return JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY)) || [];
+} catch(error) {
+return [];
+}
+}
+
+// حفظ حسابات العملاء
+function saveCustomers(customers) {
+localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customers));
+}
+
+// قراءة العميل الحالي
+function getLoggedCustomer() {
+try {
+return JSON.parse(sessionStorage.getItem(CUSTOMER_SESSION_KEY));
+} catch(error) {
+return null;
+}
+}
+
+// تحديث زر الحساب في القائمة
+function updateAccountButton() {
+const button = document.getElementById('accountButton');
+const customer = getLoggedCustomer();
+
+if(customer) {
+button.textContent = 'حسابي';
+button.onclick = function() {
+showCustomerAccount();
+};
+} else {
+button.textContent = 'تسجيل الدخول';
+button.onclick = function() {
+showPage('login');
+};
+}
+}
+
+// التنقل بين الصفحات مع حماية تسجيل الدخول
+function showPage(pageId) {
+
+const customer = getLoggedCustomer();
+const publicPages = ['login', 'adminLogin'];
+
+if(!customer && !adminLoggedIn && !publicPages.includes(pageId)) {
+pageId = 'login';
+}
+
+if(pageId === 'dashboard' && !adminLoggedIn) {
+pageId = 'adminLogin';
+}
+
+if(pageId === 'customerAccount' && !customer) {
+pageId = 'login';
+}
+
+document.querySelectorAll('.page').forEach(function(page) {
+page.classList.remove('active');
+});
+
+const selectedPage = document.getElementById(pageId);
+
+if(selectedPage) {
+selectedPage.classList.add('active');
+}
+
+const navLinks = document.querySelector('.links');
+navLinks.style.display = customer ? 'flex' : 'none';
+
+document.querySelectorAll('.links a').forEach(function(link) {
+link.classList.toggle('active', link.dataset.page === pageId);
+});
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+if(pageId === 'dashboard') {
+renderAdminList();
+}
+
+if(pageId === 'home') {
+initHomeAnimations();
+}
+
+updateAccountButton();
+}
+
+// فتح صفحة حساب العميل أو الدخول
+function openAccount() {
+if(getLoggedCustomer()) {
+showCustomerAccount();
+} else {
+showPage('login');
+}
+}
+
+// عرض رسالة الترحيب
+function showWelcome(name) {
+
+const overlay = document.getElementById('welcomeOverlay');
+const welcomeText = document.getElementById('welcomeText');
+
+welcomeText.textContent = 'أهلاً يا ' + name + '، نورت إبداع اصطناعي. سعيدين بوجودك معانا!';
+
+overlay.classList.add('show');
+
+clearTimeout(welcomeTimer);
+
+welcomeTimer = setTimeout(function() {
+closeWelcome();
+},2500);
+
+}
+
+// إغلاق رسالة الترحيب والانتقال إلى Home
+function closeWelcome() {
+
+clearTimeout(welcomeTimer);
+
+document.getElementById('welcomeOverlay').classList.remove('show');
+
+showPage('home');
+
+}
+
+// التبديل بين تسجيل الدخول وإنشاء الحساب
+function switchAuth(formName) {
+
+const loginForm = document.getElementById('customerLoginForm');
+const registerForm = document.getElementById('customerRegisterForm');
+
+loginForm.classList.toggle('active', formName === 'customerLogin');
+registerForm.classList.toggle('active', formName === 'customerRegister');
+
+document.getElementById('loginTab').classList.toggle('active', formName === 'customerLogin');
+document.getElementById('registerTab').classList.toggle('active', formName === 'customerRegister');
+
+document.getElementById('customerLoginMessage').textContent = '';
+document.getElementById('registerMessage').textContent = '';
+
+}
+
+// إظهار وإخفاء كلمة المرور
+function togglePassword(inputId,button) {
+
+const input = document.getElementById(inputId);
+
+if(input.type === 'password') {
+input.type = 'text';
+button.textContent = 'إخفاء';
+} else {
+input.type = 'password';
+button.textContent = 'إظهار';
+}
+
+}
+
+// إنشاء حساب عميل جديد
+document.getElementById('customerRegisterForm').addEventListener('submit',function(e) {
+
+e.preventDefault();
+
+const name = document.getElementById('registerName').value.trim();
+const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+const phone = document.getElementById('registerPhone').value.trim();
+const password = document.getElementById('registerPassword').value;
+const confirmPassword = document.getElementById('confirmPassword').value;
+
+const message = document.getElementById('registerMessage');
+
+if(name.length < 3) {
+message.style.color = '#fb7185';
+message.textContent = 'من فضلك اكتب الاسم كاملًا.';
+return;
+}
+
+// التحقق من رقم الهاتف المصري
+if(!/^010[0-9]{8}$/.test(phone)) {
+message.style.color = '#fb7185';
+message.textContent = 'رقم الهاتف غير صحيح. يجب أن يتكون من 11 رقمًا ويبدأ بـ 010.';
+document.getElementById('registerPhone').focus();
+return;
+}
+
+if(password.length < 6) {
+message.style.color = '#fb7185';
+message.textContent = 'كلمة المرور يجب ألا تقل عن 6 أحرف أو أرقام.';
+return;
+}
+
+if(password !== confirmPassword) {
+message.style.color = '#fb7185';
+message.textContent = 'كلمتا المرور غير متطابقتين.';
+return;
+}
+
+const customers = getCustomers();
+
+const existingCustomer = customers.find(function(customer) {
+return customer.email === email;
+});
+
+if(existingCustomer) {
+message.style.color = '#fb7185';
+message.textContent = 'هذا البريد الإلكتروني مسجل بالفعل. سجّل الدخول بدلًا من ذلك.';
+return;
+}
+
+const newCustomer = {
+id: Date.now(),
+name: name,
+email: email,
+phone: phone,
+password: password
+};
+
+customers.push(newCustomer);
+saveCustomers(customers);
+
+sessionStorage.setItem(CUSTOMER_SESSION_KEY, JSON.stringify({
+id: newCustomer.id,
+name: newCustomer.name,
+email: newCustomer.email,
+phone: newCustomer.phone
+}));
+
+document.getElementById('customerRegisterForm').reset();
+
+updateAccountButton();
+
+showWelcome(newCustomer.name);
+
+});
+
+// تسجيل دخول العميل
+document.getElementById('customerLoginForm').addEventListener('submit',function(e) {
+
+e.preventDefault();
+
+const email = document.getElementById('customerLoginEmail').value.trim().toLowerCase();
+const password = document.getElementById('customerLoginPassword').value;
+
+const message = document.getElementById('customerLoginMessage');
+
+const customers = getCustomers();
+
+const customer = customers.find(function(item) {
+return item.email === email && item.password === password;
+});
+
+if(!customer) {
+message.style.color = '#fb7185';
+message.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+return;
+}
+
+sessionStorage.setItem(CUSTOMER_SESSION_KEY, JSON.stringify({
+id: customer.id,
+name: customer.name,
+email: customer.email,
+phone: customer.phone
+}));
+
+document.getElementById('customerLoginForm').reset();
+
+updateAccountButton();
+
+showWelcome(customer.name);
+
+});
+
+// عرض صفحة حساب العميل
+function showCustomerAccount() {
+
+const customer = getLoggedCustomer();
+
+if(!customer) {
+showPage('login');
+return;
+}
+
+document.getElementById('accountName').textContent = customer.name;
+document.getElementById('accountEmail').textContent = customer.email;
+document.getElementById('accountPhone').textContent = customer.phone;
+
+showPage('customerAccount');
+
+}
+
+// تسجيل خروج العميل
+function customerLogout() {
+sessionStorage.removeItem(CUSTOMER_SESSION_KEY);
+adminLoggedIn = false;
+updateAccountButton();
+showPage('login');
+}
+
+// الانتقال إلى دخول المدير
+function showAdminLogin() {
+showPage('adminLogin');
+}
+
+// تسجيل دخول المدير
+document.getElementById('loginForm').addEventListener('submit',function(e) {
+
+e.preventDefault();
+
+const password = document.getElementById('adminPassword').value;
+
+if(password === ADMIN_PASSWORD) {
+
+adminLoggedIn = true;
+
+document.getElementById('loginError').textContent = '';
+document.getElementById('adminPassword').value = '';
+
+showPage('dashboard');
+
+} else {
+
+document.getElementById('loginError').textContent = 'كلمة المرور غير صحيحة';
+
+}
+
+});
+
+// تسجيل خروج المدير
+function logout() {
+adminLoggedIn = false;
+showPage('login');
+}
+
+// تصفية الفيديوهات
+function filterVideos(cat,btn) {
+
+document.querySelectorAll('.filter').forEach(function(b) {
+b.classList.remove('active');
+});
+
+btn.classList.add('active');
+
+document.querySelectorAll('.video-card').forEach(function(card) {
+
+card.style.display =
+(cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+
+});
+
+}
+
+// عرض الفيديوهات في لوحة المدير
+function renderAdminList() {
+
+document.getElementById('adminVideoList').innerHTML =
+
+[...document.querySelectorAll('.video-card')].map(function(c,i) {
+
+return `
+<div class="admin-video">
+<span>${i+1}. ${c.querySelector('h3').textContent}</span>
+<small>${c.querySelector('small').textContent}</small>
+</div>
+`;
+
+}).join('');
+
+}
+
+// إضافة فيديو من الجهاز
+function addVideo() {
+
+const file = document.getElementById('newVideo').files[0];
+const title = document.getElementById('newTitle').value.trim();
+
+if(!file || !title) {
+alert('اكتب عنوان الفيديو واختر ملف MP4');
+return;
+}
+
+if(file.type !== 'video/mp4') {
+alert('من فضلك اختر ملف فيديو بصيغة MP4.');
+return;
+}
+
+const url = URL.createObjectURL(file);
+
+const card = document.createElement('article');
+
+card.className = 'video-card';
+card.dataset.category = 'other';
+
+card.innerHTML = `
+<video controls playsinline></video>
+<div class="video-info">
+<h3></h3>
+<small></small>
+</div>
+`;
+
+card.querySelector('video').src = url;
+card.querySelector('h3').textContent = title;
+card.querySelector('small').textContent = file.name;
+
+document.getElementById('videoGrid').prepend(card);
+
+document.getElementById('newTitle').value = '';
+document.getElementById('newVideo').value = '';
+
+renderAdminList();
+
+alert('تمت إضافة الفيديو لهذه الجلسة.');
+
+}
+
+// إرسال طلب الإعلان على واتساب
+document.getElementById('requestForm').addEventListener('submit',function(e) {
+
+e.preventDefault();
+
+const message = `
+طلب إعلان جديد
+الاسم: ${document.getElementById('clientName').value}
+رقم العميل: ${document.getElementById('clientPhone').value}
+النشاط: ${document.getElementById('businessName').value}
+نوع النشاط: ${document.getElementById('businessType').value}
+المدة: ${document.getElementById('duration').value}
+نوع الإعلان: ${document.getElementById('adType').value}
+الفكرة: ${document.getElementById('idea').value}
+`;
+
+const url = 'https://wa.me/201009261703?text=' + encodeURIComponent(message);
+
+window.open(url,'_blank');
+
+});
+
+// حركات ظهور عناصر الصفحة الرئيسية
+function initHomeAnimations() {
+
+const elements = document.querySelectorAll('#home .reveal');
+
+if(!('IntersectionObserver' in window)) {
+elements.forEach(function(element) {
+element.classList.add('visible');
+});
+return;
+}
+
+const observer = new IntersectionObserver(function(entries) {
+
+entries.forEach(function(entry) {
+if(entry.isIntersecting) {
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+
+},{threshold:0.12});
+
+elements.forEach(function(element) {
+observer.observe(element);
+});
+
+}
+
+// عند فتح الموقع
+document.addEventListener('DOMContentLoaded',function() {
+
+updateAccountButton();
+
+if(getLoggedCustomer()) {
+showPage('home');
+} else {
+showPage('login');
+}
+
+});
+
+</script>
+
+</body>
+</html>
